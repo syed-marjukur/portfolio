@@ -72,7 +72,7 @@ export function EducationFooter() {
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-                05 / Education
+                06 / Education
               </p>
               <h2
                 id="education-heading"

@@ -82,10 +82,10 @@ export const SITE_PROFILE: SiteProfile = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Overview", href: "#top" },
-  { label: "Proof", href: "#proof" },
+  { label: "About", href: "#about" },
+  { label: "Capabilities", href: "#capabilities" },
   { label: "Projects", href: "#projects" },
   { label: "Sandbox", href: "#sandbox" },
-  { label: "Capabilities", href: "#capabilities" },
   { label: "Education", href: "#education" },
 ];
 

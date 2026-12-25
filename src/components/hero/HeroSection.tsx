@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowDownRight, FileDown, Mail, MapPin, Play } from "lucide-react";
 import { SITE_PROFILE } from "@/data/portfolio";
-import { HeroSceneClient } from "./HeroSceneClient";
+import { HeroCubeStage } from "./HeroCubeStage";
 import { ReelModal } from "./ReelModal";
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -208,13 +208,13 @@ export function HeroSection() {
             }}
           />
 
-          <div className="relative h-[320px] w-full max-w-[540px] sm:h-[400px] lg:h-[520px]">
-            <HeroSceneClient />
+          <div className="relative h-[320px] w-full max-w-[500px] sm:h-[400px] lg:h-[480px]">
+            <HeroCubeStage />
           </div>
 
           <div className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#8A8F98]/80 uppercase">
             <span className="h-px w-5 bg-white/15" aria-hidden="true" />
-            <span>Obsidian Vault Core · Fail-Closed Architecture</span>
+            <span>Modular Core · Fail-Closed Architecture</span>
             <span className="h-px w-5 bg-white/15" aria-hidden="true" />
           </div>
         </motion.div>

@@ -100,6 +100,14 @@
   line-height: 1.02;
 }
 
+/* Brushed steel gradient display heading */
+.steel-gradient-heading {
+  background: linear-gradient(180deg, #8f99a8 0%, #ededef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Liquid-glass hover sheen sweep */
 .btn-sheen {
   position: relative;

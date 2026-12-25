@@ -1,72 +1,60 @@
 "use client";
 
-import { motion } from "motion/react";
-import { BrainCircuit, CloudCog, ShieldCheck, Terminal } from "lucide-react";
 import { CAPABILITY_GROUPS } from "@/data/portfolio";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-
-const GROUP_ICONS = [ShieldCheck, BrainCircuit, CloudCog, Terminal];
+import { FadeIn } from "@/components/motion/FadeIn";
 
 export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative py-20 sm:py-24 scroll-mt-24"
+      className="relative z-10 scroll-mt-20 rounded-t-[40px] bg-[#F7F8FA] px-5 pt-20 pb-28 text-[#0C0C0C] sm:rounded-t-[50px] sm:px-8 sm:pt-28 sm:pb-36 md:rounded-t-[60px] md:px-10 md:pt-32 md:pb-40"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-              04 / Capabilities
-            </p>
-            <h2
-              id="capabilities-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-[#EDEDEF] sm:text-3xl lg:text-4xl"
-            >
-              Security, AI Governance &amp; Systems
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8A8F98]">
+      <div className="mx-auto max-w-5xl">
+        {/* Centered bold heading */}
+        <FadeIn y={40} className="mb-14 text-center sm:mb-20 md:mb-24">
+          <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#059669] uppercase">
+            03 / Capabilities
+          </p>
+          <h2
+            id="capabilities-heading"
+            className="mt-3 font-black uppercase leading-none tracking-[-0.04em] text-[#0C0C0C]"
+            style={{ fontSize: "clamp(2.75rem, 9vw, 6.75rem)" }}
+          >
+            Capabilities
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
             Controls, architectures, and engineering tools verified through
             coursework, research audits, and production-style repositories.
           </p>
-        </div>
+        </FadeIn>
 
-        {/* 4-column responsive matrix */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {/* Vertical huge-numbered rows */}
+        <div>
           {CAPABILITY_GROUPS.map((group, index) => {
-            const Icon = GROUP_ICONS[index % GROUP_ICONS.length];
             const num = String(index + 1).padStart(2, "0");
 
             return (
-              <motion.div
+              <FadeIn
                 key={group.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.4,
-                  delay: index * 0.06,
-                  ease: "easeOut",
-                }}
-                className="flex"
+                delay={index * 0.1}
+                y={28}
+                as="article"
+                className="grid grid-cols-1 items-start gap-4 border-t border-[#0C0C0C]/15 py-8 last:border-b sm:grid-cols-[auto_1fr] sm:gap-10 sm:py-10 md:gap-14 md:py-12"
               >
-                <SpotlightCard
-                  spotlightColor="rgba(16, 185, 129, 0.14)"
-                  className="flex w-full flex-col rounded-2xl border border-white/[0.08] bg-[#121216] p-5 sm:p-6"
+                <span
+                  aria-hidden="true"
+                  className="font-black leading-none tracking-[-0.04em] text-[#0C0C0C] tabular-nums"
+                  style={{ fontSize: "clamp(2.75rem, 7vw, 6.25rem)" }}
                 >
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-xs tracking-widest text-[#8A8F98]">
-                      {num}
-                    </span>
-                  </div>
+                  {num}
+                </span>
 
-                  <h3 className="text-base font-semibold leading-snug tracking-tight text-[#EDEDEF]">
+                <div className="min-w-0 sm:pt-2">
+                  <h3
+                    className="font-semibold uppercase leading-tight tracking-tight text-[#0C0C0C]"
+                    style={{ fontSize: "clamp(1.15rem, 2.2vw, 1.85rem)" }}
+                  >
                     {group.title}
                   </h3>
 
@@ -77,14 +65,14 @@ export function CapabilitiesSection() {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 text-xs leading-snug text-[#C9CDD4] transition-colors hover:border-emerald-500/30 hover:text-[#EDEDEF]"
+                        className="rounded-full border border-[#0C0C0C]/15 bg-[#0C0C0C]/[0.035] px-3 py-1.5 text-xs font-medium text-[#1F242D] transition-colors duration-200 hover:border-[#059669]/50 hover:bg-[#059669]/[0.08] sm:text-sm"
                       >
                         {item}
                       </li>
                     ))}
                   </ul>
-                </SpotlightCard>
-              </motion.div>
+                </div>
+              </FadeIn>
             );
           })}
         </div>
@@ -92,3 +80,5 @@ export function CapabilitiesSection() {
     </section>
   );
 }
+
+export default CapabilitiesSection;

@@ -224,7 +224,7 @@ export function SecuritySandbox() {
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-              03 / Interactive Sandbox
+              05 / Interactive Sandbox
             </p>
             <h2
               id="sandbox-heading"
