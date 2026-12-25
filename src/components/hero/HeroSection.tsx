@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowDownRight, FileDown, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowDownRight, FileDown, Mail, MapPin, Play } from "lucide-react";
 import { SITE_PROFILE } from "@/data/portfolio";
 import { HeroSceneClient } from "./HeroSceneClient";
+import { ReelModal } from "./ReelModal";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -36,6 +37,7 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [reelOpen, setReelOpen] = useState(false);
 
   const entranceProps = (delay: number, yOffset = 14) =>
     prefersReducedMotion
@@ -135,6 +137,15 @@ export function HeroSection() {
               <FileDown className="h-4 w-4 shrink-0 text-[#10B981]" aria-hidden="true" />
               <span>Download Resume</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setReelOpen(true)}
+              className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/[0.12] bg-[#121216]/85 px-4 text-sm font-medium tracking-[-0.015em] text-[#D4D7DD] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#10B981]/50 hover:bg-[#17171D] hover:text-[#EDEDEF] sm:w-auto"
+            >
+              <Play className="h-3.5 w-3.5 shrink-0 fill-[#10B981] text-[#10B981]" aria-hidden="true" />
+              <span>Watch 35s Reel</span>
+            </button>
           </motion.div>
 
           {/* Subtle social/contact row */}
@@ -229,6 +240,8 @@ export function HeroSection() {
           {SITE_PROFILE.availability}
         </span>
       </div>
+
+      <ReelModal open={reelOpen} onClose={() => setReelOpen(false)} />
     </section>
   );
 }
