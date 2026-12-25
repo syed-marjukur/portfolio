@@ -88,8 +88,10 @@ export function HeroSection() {
           {/* Fluid editorial H1 */}
           <motion.div {...entranceProps(0.14, 18)}>
             <h1 className="fluid-h1 font-medium tracking-[-0.045em] text-[#EDEDEF]">
-              <span className="block">Syed Marjukur</span>
-              <span className="mt-0.5 block font-serif text-[1.08em] font-normal italic tracking-[-0.02em] text-[#B8BDC7]">
+              <span className="block font-serif text-[1.08em] leading-[1.02] font-normal italic tracking-[-0.02em] text-[#EDEDEF]">
+                Syed Marjukur
+              </span>
+              <span className="mt-1 block font-serif text-[1.08em] leading-[1.02] font-normal italic tracking-[-0.02em] text-[#B8BDC7]">
                 Rohman<span className="text-[#10B981]">.</span>
               </span>
             </h1>
