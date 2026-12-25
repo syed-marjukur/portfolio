@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Kanit, JetBrains_Mono } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { SITE_PROFILE } from "@/data/portfolio";
 import "./globals.css";
 
-const inter = Inter({
+const kanit = Kanit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-kanit",
   display: "swap",
 });
 
@@ -16,23 +17,14 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: `${SITE_PROFILE.name} — Information Security, AI & Systems`,
+  title: `${SITE_PROFILE.name} — AI & Security Engineer`,
   description:
     "Portfolio of Syed Marjukur Rohman, M.Sc. Computer Science candidate building privacy-first AI systems, fail-closed security controls, and verifiable cloud software.",
   keywords: [
     "Syed Marjukur Rohman",
+    "AI Engineer",
     "Information Security",
-    "GRC",
-    "AI Reliability",
     "Local RAG",
     "Cloud Security",
     "FastAPI",
@@ -43,7 +35,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_PROFILE.name }],
   creator: SITE_PROFILE.name,
   openGraph: {
-    title: `${SITE_PROFILE.name} — Information Security, AI & Systems`,
+    title: `${SITE_PROFILE.name} — AI & Security Engineer`,
     description: SITE_PROFILE.tagline,
     type: "website",
     locale: "en_US",
@@ -51,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_PROFILE.name} — Information Security, AI & Systems`,
+    title: `${SITE_PROFILE.name} — AI & Security Engineer`,
     description: SITE_PROFILE.tagline,
   },
   robots: {
@@ -68,12 +60,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} bg-[#050507] text-[#EDEDEF] antialiased`}
-      style={{ backgroundColor: "#050507", color: "#EDEDEF" }}
+      className={`dark ${kanit.variable} ${jetbrainsMono.variable} bg-[#0C0C0C] text-[#D7E2EA] antialiased`}
+      style={{ backgroundColor: "#0C0C0C", color: "#D7E2EA" }}
     >
       <body
-        className="min-h-screen bg-[#050507] font-sans text-[#EDEDEF] antialiased"
-        style={{ backgroundColor: "#050507", color: "#EDEDEF" }}
+        className="min-h-screen bg-[#0C0C0C] font-sans text-[#D7E2EA] antialiased"
+        style={{ backgroundColor: "#0C0C0C", color: "#D7E2EA" }}
       >
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>

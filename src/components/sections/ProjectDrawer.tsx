@@ -129,12 +129,12 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             }
             data-lenis-prevent
             className={cn(
-              "fixed z-10 flex flex-col border-white/[0.1] bg-[#0B0B0F] shadow-2xl shadow-black/70",
-              "inset-x-0 bottom-0 max-h-[92svh] rounded-t-2xl border-t",
-              "sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:max-h-none sm:w-full sm:max-w-2xl sm:rounded-none sm:border-l sm:border-t-0"
+              "fixed z-10 flex flex-col border-[#D7E2EA]/30 bg-[#0C0C0C] text-[#D7E2EA] shadow-2xl shadow-black/90",
+              "inset-x-0 bottom-0 max-h-[92svh] rounded-t-[32px] border-t-2",
+              "sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:max-h-none sm:w-full sm:max-w-2xl sm:rounded-none sm:border-l-2 sm:border-t-0"
             )}
           >
-            <div className="shrink-0 border-b border-white/[0.08] bg-[#0B0B0F]/95 px-5 pb-5 pt-3 backdrop-blur-md sm:px-8 sm:pt-6">
+            <div className="shrink-0 border-b border-[#D7E2EA]/15 bg-[#0C0C0C]/95 px-5 pb-5 pt-3 backdrop-blur-md sm:px-8 sm:pt-6">
               <div
                 aria-hidden="true"
                 className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/[0.16] sm:hidden"
@@ -273,7 +273,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               </section>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0B0F]/95 px-5 py-4 backdrop-blur-md sm:px-8">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#D7E2EA]/15 bg-[#0C0C0C]/95 px-5 py-4 backdrop-blur-md sm:px-8">
               {project.repoUrl ? (
                 <a
                   href={project.repoUrl}

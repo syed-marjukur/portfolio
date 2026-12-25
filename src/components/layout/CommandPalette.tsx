@@ -290,7 +290,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0E0E12] shadow-2xl shadow-black/80"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-[28px] border-2 border-[#D7E2EA]/35 bg-[#0C0C0C] shadow-2xl shadow-black/90"
           >
             {/* Search input */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3">

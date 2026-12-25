@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <Navbar />
       <CommandPalette />
-      <main className="overflow-x-clip">
+      <main className="overflow-x-clip bg-[#0C0C0C]">
         <HeroSection />
         <MarqueeSection />
         <ProofStrip />

@@ -1,65 +1,44 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { PROOF_STRIP } from "@/data/portfolio";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 export function ProofStrip() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       id="proof"
       aria-label="Verified engineering proof metrics"
-      className="relative scroll-mt-24 border-y border-white/[0.06] bg-[#0A0A0C]/40 py-12 md:py-16"
+      className="relative scroll-mt-24 bg-[#0C0C0C] py-12 md:py-16"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROOF_STRIP.map((metric, index) => (
-            <motion.div
+            <FadeIn
               key={metric.label}
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.45,
-                      delay: index * 0.06,
-                      ease: [0.22, 1, 0.36, 1],
-                    }
-              }
-              className="min-w-0"
+              delay={index * 0.08}
+              y={24}
+              className="flex"
             >
-              <SpotlightCard className="h-full p-5 sm:p-6">
-                <div className="flex h-full flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#10B981]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#10B981]/60"
-                      />
-                    </div>
-                    <p className="mt-4 font-mono text-3xl font-semibold tracking-tight text-[#EDEDEF] tabular-nums md:text-4xl">
-                      {metric.value}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 border-t border-white/[0.06] pt-3.5">
-                    <h2 className="text-sm font-medium text-[#EDEDEF]">
-                      {metric.label}
-                    </h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#8A8F98]">
-                      {metric.detail}
-                    </p>
-                  </div>
+              <article className="flex w-full flex-col justify-between rounded-[28px] border-2 border-[#D7E2EA]/25 bg-[#111318] p-6 transition-colors duration-200 hover:border-[#D7E2EA]/60 sm:p-7">
+                <div>
+                  <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#8E99A6]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="hero-heading mt-3 font-black leading-none tracking-tight tabular-nums text-4xl sm:text-5xl">
+                    {metric.value}
+                  </p>
                 </div>
-              </SpotlightCard>
-            </motion.div>
+
+                <div className="mt-5 border-t border-[#D7E2EA]/15 pt-4">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#D7E2EA]">
+                    {metric.label}
+                  </h2>
+                  <p className="mt-1.5 text-xs font-light leading-relaxed text-[#8E99A6] sm:text-sm">
+                    {metric.detail}
+                  </p>
+                </div>
+              </article>
+            </FadeIn>
           ))}
         </div>
       </div>

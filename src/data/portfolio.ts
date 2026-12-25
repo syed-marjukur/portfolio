@@ -81,12 +81,11 @@ export const SITE_PROFILE: SiteProfile = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Overview", href: "#top" },
   { label: "About", href: "#about" },
   { label: "Capabilities", href: "#capabilities" },
   { label: "Projects", href: "#projects" },
   { label: "Sandbox", href: "#sandbox" },
-  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const PROOF_STRIP: ProofMetric[] = [

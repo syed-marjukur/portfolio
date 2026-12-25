@@ -221,19 +221,18 @@ export function SecuritySandbox() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-              05 / Interactive Sandbox
-            </p>
-            <h2
-              id="sandbox-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-[#EDEDEF] sm:text-3xl lg:text-4xl"
-            >
-              Privacy &amp; Security Controls, Live
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8A8F98]">
+        <div className="mb-10 flex flex-col items-center text-center sm:mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8E99A6]">
+            05 / Interactive Sandbox
+          </p>
+          <h2
+            id="sandbox-heading"
+            className="hero-heading mt-3 font-black uppercase leading-none tracking-tight"
+            style={{ fontSize: "clamp(2.5rem, 9vw, 120px)" }}
+          >
+            Sandbox
+          </h2>
+          <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#8E99A6] sm:text-base">
             Runs 100% locally in your browser. Inspect how sensitive log fields
             are sanitized before storage, or compare air-gapped vs. cloud RAG
             trust boundaries.
@@ -241,7 +240,7 @@ export function SecuritySandbox() {
         </div>
 
         {/* Main elevated sandbox shell */}
-        <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0E0E12] shadow-2xl shadow-black/50">
+        <div className="overflow-hidden rounded-[32px] border-2 border-[#D7E2EA]/35 bg-[#101217] shadow-2xl shadow-black/60 sm:rounded-[44px]">
           {/* Top tab strip */}
           <div className="flex flex-col gap-3 border-b border-white/[0.08] bg-[#121216]/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div

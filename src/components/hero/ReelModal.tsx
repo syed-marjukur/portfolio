@@ -60,15 +60,15 @@ export function ReelModal({ open, onClose }: ReelModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-[#10B981]/30 bg-[#0A0A0C] shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_48px_rgba(16,185,129,0.12)]"
+            className="relative w-full max-w-5xl overflow-hidden rounded-[32px] border-2 border-[#D7E2EA]/40 bg-[#0C0C0C] shadow-[0_32px_90px_rgba(0,0,0,0.88)]"
           >
             {/* Header bar */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#D7E2EA]/15 px-5 py-3.5 sm:px-6">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D7E2EA]/30 bg-[#D7E2EA]/10 text-[#D7E2EA]">
                   <Film className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <span className="truncate font-mono text-[11px] tracking-[0.14em] text-[#D4D7DD] uppercase sm:text-xs">
+                <span className="truncate font-mono text-[11px] uppercase tracking-[0.14em] text-[#D7E2EA] sm:text-xs">
                   3D Showreel · OpenTV Sculta + HyperFrames · 35s
                 </span>
               </div>
@@ -78,7 +78,7 @@ export function ReelModal({ open, onClose }: ReelModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close showreel modal"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-[#A7ACB5] transition-colors hover:border-[#10B981]/45 hover:bg-white/[0.06] hover:text-[#EDEDEF]"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7E2EA]/30 bg-white/[0.03] text-[#D7E2EA] transition-colors hover:border-[#D7E2EA] hover:bg-[#D7E2EA]/10"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

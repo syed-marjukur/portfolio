@@ -9,10 +9,10 @@ import {
   Download,
   ExternalLink,
   GraduationCap,
-  Mail,
 } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION, SITE_PROFILE } from "@/data/portfolio";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { ContactButton, LiveProjectButton } from "@/components/ui/JackButtons";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -62,215 +62,187 @@ export function EducationFooter() {
 
   return (
     <>
-      {/* Education Rail */}
+      {/* Education & Verified Credentials */}
       <section
         id="education"
         aria-labelledby="education-heading"
-        className="relative py-20 sm:py-24 scroll-mt-24"
+        className="relative scroll-mt-20 bg-[#0C0C0C] py-20 sm:py-28"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-                06 / Education
-              </p>
-              <h2
-                id="education-heading"
-                className="mt-2 text-2xl font-semibold tracking-tight text-[#EDEDEF] sm:text-3xl lg:text-4xl"
-              >
-                Academic Foundation
-              </h2>
-            </div>
-            <p className="flex items-center gap-2 font-mono text-xs text-[#8A8F98]">
-              <GraduationCap className="h-4 w-4 text-emerald-400" />
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <FadeIn y={40} className="mb-14 flex flex-col items-center text-center sm:mb-16">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8E99A6]">
+              06 / Education
+            </p>
+            <h2
+              id="education-heading"
+              className="hero-heading mt-3 font-black uppercase leading-none tracking-tight"
+              style={{ fontSize: "clamp(2.5rem, 9vw, 120px)" }}
+            >
+              Education
+            </h2>
+            <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#8E99A6]">
+              <GraduationCap className="h-4 w-4 text-[#BBCCD7]" aria-hidden="true" />
               <span>{SITE_PROFILE.location}</span>
             </p>
-          </div>
+          </FadeIn>
 
-          {/* Responsive timeline rail (vertical on mobile, horizontal rail on md+) */}
+          {/* Responsive steel timeline rail */}
           <div className="relative">
-            {/* Desktop horizontal rail */}
             <div
               aria-hidden="true"
-              className="absolute left-0 right-0 top-[7px] hidden h-px bg-gradient-to-r from-emerald-500/60 via-emerald-500/25 to-white/[0.06] md:block"
+              className="absolute left-0 right-0 top-[7px] hidden h-0.5 bg-gradient-to-r from-[#BBCCD7]/70 via-[#D7E2EA]/25 to-transparent md:block"
             />
-            {/* Mobile vertical rail */}
             <div
               aria-hidden="true"
-              className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-emerald-500/60 via-emerald-500/25 to-white/[0.06] md:hidden"
+              className="absolute bottom-2 left-[7px] top-2 w-0.5 bg-gradient-to-b from-[#BBCCD7]/70 via-[#D7E2EA]/25 to-transparent md:hidden"
             />
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
               {EDUCATION.map((item, idx) => (
-                <motion.article
+                <FadeIn
                   key={item.degree}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  delay={idx * 0.1}
+                  y={24}
+                  as="article"
                   className="relative pl-8 md:pl-0 md:pt-8"
                 >
-                  {/* Emerald dot marker */}
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-emerald-400/70 bg-[#050507] md:top-0"
+                    className="absolute left-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#D7E2EA] bg-[#0C0C0C] md:top-0"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D7E2EA]" />
                   </span>
 
-                  <div className="rounded-2xl border border-white/[0.08] bg-[#121216] p-5 transition-colors hover:border-white/[0.15] sm:p-6">
+                  <div className="h-full rounded-[32px] border-2 border-[#D7E2EA]/30 bg-[#101217] p-6 transition-colors duration-200 hover:border-[#D7E2EA]/70 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                      <span className="text-emerald-400">{item.period}</span>
-                      <span className="rounded-full border border-white/[0.1] bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-[#EDEDEF]">
+                      <span className="text-[#BBCCD7]">{item.period}</span>
+                      <span className="rounded-full border border-[#D7E2EA]/30 bg-[#D7E2EA]/[0.06] px-3 py-0.5 text-[11px] uppercase tracking-wider text-[#D7E2EA]">
                         {item.status}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-base font-semibold leading-snug text-[#EDEDEF] sm:text-lg">
+                    <h3 className="mt-4 text-lg font-bold uppercase leading-snug tracking-tight text-[#D7E2EA] sm:text-xl">
                       {item.degree}
                     </h3>
-                    <p className="mt-1 text-sm text-[#A1A6AF]">
+                    <p className="mt-1.5 text-sm font-medium text-[#BBCCD7]">
                       {item.institution}
                     </p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#8A8F98] sm:text-sm">
+                    <p className="mt-3 text-sm font-light leading-relaxed text-[#8E99A6]">
                       {item.detail}
                     </p>
                   </div>
-                </motion.article>
+                </FadeIn>
               ))}
             </div>
           </div>
 
           {/* Certifications 2x2 Grid */}
-          <div className="mt-14 border-t border-white/[0.06] pt-12">
-            <div className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mt-16 border-t border-[#D7E2EA]/15 pt-14">
+            <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8E99A6]">
                   Certifications
                 </p>
-                <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-[#EDEDEF] sm:text-2xl">
+                <h3 className="mt-1.5 text-2xl font-bold uppercase tracking-tight text-[#D7E2EA] sm:text-3xl">
                   Verified Credentials
                 </h3>
               </div>
-              <p className="flex items-center gap-2 font-mono text-xs text-[#8A8F98]">
-                <Award className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#8E99A6]">
+                <Award className="h-4 w-4 text-[#BBCCD7]" aria-hidden="true" />
                 <span>{CERTIFICATIONS.length} Coursera Certificates</span>
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {CERTIFICATIONS.map((cert, idx) => (
-                <motion.div
-                  key={cert.credentialId}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.35, delay: idx * 0.06 }}
-                  className="flex"
-                >
-                  <SpotlightCard
-                    spotlightColor="rgba(16, 185, 129, 0.14)"
-                    className="w-full rounded-2xl border border-white/[0.08] bg-[#121216] p-5 sm:p-6"
-                  >
-                    <div className="flex h-full flex-col">
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300">
-                          <span>{cert.issuer}</span>
-                          <span className="text-emerald-500/60">&middot;</span>
-                          <span className="text-emerald-200/80">
-                            {cert.platform}
-                          </span>
-                        </span>
-                        <span className="text-[#8A8F98]">{cert.date}</span>
-                      </div>
-
-                      <h4 className="mb-5 mt-3.5 text-base font-semibold leading-snug tracking-tight text-[#EDEDEF]">
-                        {cert.title}
-                      </h4>
-
-                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
-                        <span className="min-w-0 break-all font-mono text-[11px] text-[#8A8F98]">
-                          ID:{" "}
-                          <span className="text-[#C9CDD4]">
-                            {cert.credentialId}
-                          </span>
-                        </span>
-                        <a
-                          href={cert.verifyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Verify ${cert.title} credential on ${cert.platform}`}
-                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-500/35 bg-emerald-500/12 px-3 py-1.5 text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
-                        >
-                          <span>Verify</span>
-                          <ExternalLink
-                            className="h-3.5 w-3.5 text-emerald-300"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      </div>
+                <FadeIn key={cert.credentialId} delay={idx * 0.08} y={20} className="flex">
+                  <article className="flex w-full flex-col rounded-[28px] border-2 border-[#D7E2EA]/25 bg-[#101217] p-6 transition-colors duration-200 hover:border-[#D7E2EA]/65">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E2EA]/30 bg-[#D7E2EA]/[0.06] px-3 py-0.5 uppercase tracking-wider text-[#D7E2EA]">
+                        <span>{cert.issuer}</span>
+                        <span className="text-[#8E99A6]">&middot;</span>
+                        <span className="text-[#BBCCD7]">{cert.platform}</span>
+                      </span>
+                      <span className="text-[#8E99A6]">{cert.date}</span>
                     </div>
-                  </SpotlightCard>
-                </motion.div>
+
+                    <h4 className="mb-5 mt-4 text-base font-semibold leading-snug tracking-tight text-[#D7E2EA] sm:text-lg">
+                      {cert.title}
+                    </h4>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#D7E2EA]/12 pt-4">
+                      <span className="min-w-0 break-all font-mono text-[11px] text-[#8E99A6]">
+                        ID:{" "}
+                        <span className="text-[#D7E2EA]">
+                          {cert.credentialId}
+                        </span>
+                      </span>
+                      <LiveProjectButton
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ariaLabel={`Verify ${cert.title} credential on ${cert.platform}`}
+                        className="px-4 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs"
+                      >
+                        <span>Verify</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </LiveProjectButton>
+                    </div>
+                  </article>
+                </FadeIn>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Closing Footer */}
-      <footer className="relative border-t border-white/[0.08] bg-[#07070A]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/35 to-transparent"
-        />
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-                Contact &amp; Availability
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#EDEDEF] sm:text-4xl">
-                Let&apos;s build verifiable, privacy-first systems.
-              </h2>
-              <p className="mt-3 text-sm text-[#8A8F98]">
-                {SITE_PROFILE.availability}. Direct email or resume download
-                below.
-              </p>
-            </div>
+      {/* Closing Jack Contact Footer */}
+      <footer
+        id="contact"
+        className="relative scroll-mt-20 border-t-2 border-[#D7E2EA]/20 bg-[#0C0C0C]"
+      >
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <div className="flex flex-col items-center text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#8E99A6]">
+              {SITE_PROFILE.availability}
+            </p>
+            <h2
+              className="hero-heading mt-4 font-black uppercase leading-none tracking-tight"
+              style={{ fontSize: "clamp(2.75rem, 9.5vw, 132px)" }}
+            >
+              Let&apos;s build
+              <br />
+              together
+            </h2>
+            <p className="mt-5 font-mono text-sm text-[#D7E2EA]/85 sm:text-base">
+              {SITE_PROFILE.email}
+            </p>
 
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#121216] px-4 py-3 text-sm font-medium text-[#EDEDEF] transition-colors hover:border-emerald-500/45 hover:bg-emerald-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
-                <span className="truncate font-mono text-xs sm:text-sm">
-                  {SITE_PROFILE.email}
-                </span>
+            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
+              <ContactButton onClick={handleCopyEmail}>
                 {toastVisible ? (
-                  <Check className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5 shrink-0 text-[#8A8F98] transition-colors group-hover:text-emerald-300" />
+                  <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
                 )}
-              </button>
+                <span>{toastVisible ? "Email Copied" : "Copy Email"}</span>
+              </ContactButton>
 
-              <a
+              <LiveProjectButton
                 href={SITE_PROFILE.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-3 text-sm font-medium text-emerald-200 transition-colors hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+                className="px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 md:text-base"
               >
-                <Download className="h-4 w-4 text-emerald-300" />
-                Download Resume
-              </a>
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Download Resume</span>
+              </LiveProjectButton>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
-            <p className="font-mono text-xs text-[#8A8F98]">
-              &copy; 2026 {SITE_PROFILE.name}
+          <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-[#D7E2EA]/15 pt-8 sm:flex-row">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#8E99A6]">
+              &copy; 2026 {SITE_PROFILE.name} · {SITE_PROFILE.location}
             </p>
 
             <div className="flex items-center gap-3">
@@ -279,7 +251,7 @@ export function EducationFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-[#C9CDD4] transition-colors hover:border-white/[0.2] hover:text-[#EDEDEF]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/30 px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-colors hover:border-[#D7E2EA] hover:bg-[#D7E2EA]/10"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 <span>GitHub</span>
@@ -289,7 +261,7 @@ export function EducationFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-[#C9CDD4] transition-colors hover:border-white/[0.2] hover:text-[#EDEDEF]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/30 px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] transition-colors hover:border-[#D7E2EA] hover:bg-[#D7E2EA]/10"
               >
                 <LinkedInIcon className="h-3.5 w-3.5" />
                 <span>LinkedIn</span>
@@ -309,11 +281,9 @@ export function EducationFooter() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-500/40 bg-[#0E1412]/95 px-4 py-2.5 text-xs font-medium text-emerald-200 shadow-xl shadow-black/60 backdrop-blur-md"
+            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border-2 border-[#D7E2EA] bg-[#0C0C0C] px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white shadow-2xl shadow-black/80"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-              <Check className="h-3 w-3" />
-            </span>
+            <Check className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
             <span>Email copied to clipboard</span>
           </motion.div>
         )}

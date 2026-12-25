@@ -5,9 +5,9 @@ import { useReducedMotion } from "motion/react";
 import { Magnet } from "@/components/motion/Magnet";
 
 const RADIAL_MASK: React.CSSProperties = {
-  maskImage: "radial-gradient(circle at 50% 50%, black 44%, transparent 73%)",
+  maskImage: "radial-gradient(circle at 50% 50%, black 46%, transparent 74%)",
   WebkitMaskImage:
-    "radial-gradient(circle at 50% 50%, black 44%, transparent 73%)",
+    "radial-gradient(circle at 50% 50%, black 46%, transparent 74%)",
 };
 
 export function HeroCubeStage() {
@@ -15,13 +15,13 @@ export function HeroCubeStage() {
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
-      {/* Subtle emerald + ice-blue ambient halo matching the cube core */}
+      {/* Subtle steel-ice & violet ambient halo matching the cube core & Jack palette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[86px] sm:h-[380px] sm:w-[380px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px] sm:h-[360px] sm:w-[360px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(56, 189, 248, 0.12) 44%, transparent 74%)",
+            "radial-gradient(circle, rgba(187, 204, 215, 0.16) 0%, rgba(118, 33, 176, 0.12) 45%, transparent 74%)",
         }}
       />
 
@@ -30,7 +30,7 @@ export function HeroCubeStage() {
         strength={3}
         activeTransition="transform 0.3s ease-out"
         inactiveTransition="transform 0.6s ease-in-out"
-        className="relative flex w-full max-w-[480px] items-center justify-center"
+        className="relative flex w-full items-center justify-center"
         innerClassName="relative aspect-square w-full"
       >
         <div
